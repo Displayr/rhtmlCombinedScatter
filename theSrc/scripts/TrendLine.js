@@ -1,6 +1,7 @@
 import _ from 'lodash'
 import md5 from 'md5'
 import autoBind from 'es6-autobind'
+import sanitizeLabel from './sanitizeLabel'
 
 class TrendLine {
   constructor (pts, labs) {
@@ -178,7 +179,7 @@ class TrendLine {
        .attr('x', d => d.x)
        .attr('y', d => d.y)
        .attr('font-family', d => d.fontFamily)
-       .text(d => d.text)
+       .html(d => sanitizeLabel(d.text.trim()))
        .attr('text-anchor', 'middle')
        .attr('fill', d => d.color)
        .attr('font-size', d => d.fontSize)
